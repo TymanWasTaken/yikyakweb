@@ -54,7 +54,7 @@
 			{/if}
 
 			{#if post !== null}
-				<p class="grow">{post.identity.name}</p>
+				<p class="grow">{post.identity.posted_with_username ? post.identity.name : post.alias}</p>
 			{:else}
 				<Skeleton class="h-5 w-50" />
 			{/if}
