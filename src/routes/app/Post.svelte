@@ -10,9 +10,9 @@
 	import type { SidechatAPIClient } from 'sidechat.js';
 
 	const voteColors = {
-		none: undefined,
-		upvote: "lightcoral",
-		downvote: "lightskyblue"
+		none: undefined, // TODO make this cleaner
+		upvote: 'lightcoral',
+		downvote: 'lightskyblue'
 	};
 
 	const {
@@ -31,7 +31,7 @@
 	};
 </script>
 
-<Card.Root class="w-4xl">
+<Card.Root class="w-full">
 	<Card.Header>
 		{@const avatarClasses = 'h-10 w-10 rounded-lg flex justify-center items-center'.split(' ')}
 
@@ -94,13 +94,13 @@
 				<ArrowUpIcon
 					onclick={() => onVoteClick('upvote')}
 					class="size-5 cursor-pointer"
-					color={post?.vote_status === 'upvote' ? voteColors["upvote"] : undefined}
+					color={post?.vote_status === 'upvote' ? voteColors['upvote'] : undefined}
 				/>
-				<p style:color={voteColors[post?.vote_status ?? "none"]}>{post?.vote_total ?? '?'}</p>
+				<p style:color={voteColors[post?.vote_status ?? 'none']}>{post?.vote_total ?? '?'}</p>
 				<ArrowDownIcon
 					onclick={() => onVoteClick('downvote')}
 					class="size-5 cursor-pointer"
-					color={post?.vote_status === 'downvote' ? voteColors["downvote"] : undefined}
+					color={post?.vote_status === 'downvote' ? voteColors['downvote'] : undefined}
 				/>
 			</div>
 		</div>

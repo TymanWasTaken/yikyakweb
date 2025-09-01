@@ -3057,10 +3057,10 @@ __metadata:
   languageName: node
   linkType: hard
 
-"sidechat.js@npm:^2.6.4":
+"sidechat.js@https://github.com/TymanWasTaken/sidechat.js#commit=77c81c7f53d7f8cd306a893cb4f1c27122000c52":
   version: 2.6.4
-  resolution: "sidechat.js@npm:2.6.4"
-  checksum: 10c0/5c2ae83422363247c4a9627c0dc3a0ee307f1004961bed83940d9fb3beb33caeec7c44e4f639cba3d81278df085a5882544fa0cf35eb842de0575170c0818d55
+  resolution: "sidechat.js@https://github.com/TymanWasTaken/sidechat.js.git#commit=77c81c7f53d7f8cd306a893cb4f1c27122000c52"
+  checksum: 10c0/61dcf99f226f5d4213d5f64945095a7006f7341256506af7e8639f2943642eac5d8a29f4f04c20527b714013a1d58f4e46797d358345660341bfe16e653ddad3
   languageName: node
   linkType: hard
 
@@ -3632,7 +3632,7 @@ __metadata:
     prettier-plugin-svelte: "npm:^3.4.0"
     prettier-plugin-tailwindcss: "npm:^0.6.11"
     shadcn-svelte: "npm:1.0.7"
-    sidechat.js: "npm:^2.6.4"
+    sidechat.js: "https://github.com/TymanWasTaken/sidechat.js#commit=77c81c7f53d7f8cd306a893cb4f1c27122000c52"
     sv: "npm:0.9.2"
     svelte: "npm:^5.38.6"
     svelte-check: "npm:^4.3.1"

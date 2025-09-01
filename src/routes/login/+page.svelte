@@ -61,7 +61,7 @@
 		{#if step === LoginStep.EnterPhone || step === LoginStep.VerifySMSCode}
 			<form
 				id="form"
-				onsubmit={async (e) => {
+				onsubmit={async e => {
 					e.preventDefault();
 					const data = new FormData(e.currentTarget);
 					if (!data.has('phone')) {
@@ -148,7 +148,7 @@
 		{#if step === LoginStep.ConfirmAge}
 			<form
 				id="form"
-				onsubmit={async (e) => {
+				onsubmit={async e => {
 					e.preventDefault();
 					const data = new FormData(e.currentTarget);
 					if (!data.has('age')) {
@@ -183,7 +183,7 @@
 		{#if step === LoginStep.RegisterEmail}
 			<form
 				id="form"
-				onsubmit={async (e) => {
+				onsubmit={async e => {
 					e.preventDefault();
 					const data = new FormData(e.currentTarget);
 					if (!data.has('email')) {

@@ -49,6 +49,6 @@
 	"dependencies": {
 		"libphonenumber-js": "^1.12.15",
 		"mode-watcher": "^1.1.0",
-		"sidechat.js": "^2.6.4"
+		"sidechat.js": "https://github.com/TymanWasTaken/sidechat.js#commit=77c81c7f53d7f8cd306a893cb4f1c27122000c52"
 	}
 }
