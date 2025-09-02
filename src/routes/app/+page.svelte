@@ -5,7 +5,6 @@
 		SidechatPostOrComment,
 		SidechatPostsAndCursor
 	} from 'sidechat.js/src/types';
-	import { Skeleton } from '$lib/components/ui/skeleton';
 	import Post from './Post.svelte';
 	import Button from '$lib/components/ui/button/button.svelte';
 
@@ -42,7 +41,6 @@
 
 {#snippet navBtns(nextCursor: string | null)}
 	<div class="flex justify-between">
-		<!-- TODO: move getGroupPosts.then to $effect in script block -->
 		<Button
 			type="submit"
 			class="cursor-pointer"

@@ -1,4 +1,5 @@
 <script lang="ts">
+	import Post from './Post.svelte';
 	import * as Card from '$lib/components/ui/card';
 	import * as HoverCard from '$lib/components/ui/hover-card/index.js';
 	import type { SidechatPostOrComment, SidechatVoteString } from 'sidechat.js/src/types';
@@ -6,8 +7,13 @@
 	import ArrowUpIcon from '@lucide/svelte/icons/arrow-up';
 	import ArrowDownIcon from '@lucide/svelte/icons/arrow-down';
 	import { Skeleton } from '$lib/components/ui/skeleton';
-	import * as timeUtils from '$lib/utils/time';
 	import type { SidechatAPIClient } from 'sidechat.js';
+	import { fetchAsset } from './data.remote';
+	import Time from 'svelte-time';
+	import dayjs from 'dayjs';
+	import localizedFormat from 'dayjs/plugin/localizedFormat';
+
+	dayjs.extend(localizedFormat);
 
 	const voteColors = {
 		none: undefined, // TODO make this cleaner
@@ -17,10 +23,18 @@
 
 	const {
 		post: initialPost,
-		client
-	}: { post: SidechatPostOrComment | null; client: SidechatAPIClient } = $props();
+		client,
+		isQuote
+	}: { post: SidechatPostOrComment | null; client: SidechatAPIClient; isQuote?: true } = $props();
 
 	let post = $state(initialPost);
+
+	// If the post is a quote, then refresh it as soon as possible
+	// in order to resolve any further nested quotes (the quote_post
+	// property in the top-level post isn't recursive unfortunately)
+	if (initialPost !== null && isQuote) {
+		client.getPost(initialPost.id).then(p => post = p);
+	}
 
 	const onVoteClick = async (type: SidechatVoteString) => {
 		if (post === null) return undefined;
@@ -61,11 +75,11 @@
 
 			{#if post !== null}
 				<HoverCard.Root>
-					<HoverCard.Trigger
-						>{timeUtils.getRelativeTimeString(new Date(post.created_at))}</HoverCard.Trigger
-					>
+					<HoverCard.Trigger>
+						<Time live relative timestamp={post.created_at} />
+					</HoverCard.Trigger>
 					<HoverCard.Content>
-						{timeUtils.formatDateLong(new Date(post.created_at))}
+						<Time timestamp={post.created_at} format="LLLL" />
 					</HoverCard.Content>
 				</HoverCard.Root>
 			{:else}
@@ -75,7 +89,31 @@
 	</Card.Header>
 	<Card.Content class="grow"
 		>{#if post !== null}
-			{post.text}
+			<p class="whitespace-pre-line">{post.text}</p>
+
+			<!-- Unfortunately, sidechat's R2 doesn't advertise CORS headers so we have to proxy it -->
+			{#each post.assets as asset}
+				{#await fetchAsset({ url: asset.url!, token: client.userToken })}
+					<Skeleton class="w-[{asset.width}px] h-[{asset.height}px]" />
+				{:then data}
+					<img
+						src={URL.createObjectURL(new Blob([data]))}
+						width={asset.width}
+						height={asset.height}
+						alt="A post attachment"
+					/>
+				{/await}
+			{/each}
+
+			<!-- TODO: Patch sidechat.js to fix this type -->
+			{@const quote_post = (
+				post as SidechatPostOrComment & { quote_post?: { post: SidechatPostOrComment } }
+			).quote_post}
+			{#if quote_post !== undefined}
+				<div class="mt-5">
+					<Post {client} post={quote_post.post} isQuote={true} />
+				</div>
+			{/if}
 		{:else}
 			<div class="grid grid-rows-2 gap-2">
 				<Skeleton class="h-5 w-full" />
